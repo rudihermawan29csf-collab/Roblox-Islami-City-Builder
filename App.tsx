@@ -196,7 +196,7 @@ export default function App() {
     // Trigger generation shortly after load to prioritize UI rendering
     const timer = setTimeout(generateCityMap, 2000);
     return () => clearTimeout(timer);
-  }, []);
+  }, [cityMapImage]);
 
   // --- AUDIO LOGIC (Dynamic BGM) ---
   const playBGM = (url: string) => {
@@ -261,6 +261,29 @@ export default function App() {
       bgmRef.current.play().catch(() => console.log('Wait for interaction'));
     }
     setStage('LOGIN');
+  };
+
+  const handleRestart = () => {
+    setPlayer({
+      name: '',
+      className: '',
+      avatar: null,
+      mode: 'CLASSIC',
+      ecoCoins: 0,
+      buildings: [],
+      badges: []
+    });
+    setCurrentLevelIndex(0);
+    setCurrentQuestionIndex(0);
+    setCurrentScore(0);
+    setLevelFeedback(null);
+    setFeedbackType(null);
+    resetQuizState();
+    
+    // Reset Map to trigger regeneration if API key is present
+    setCityMapImage("https://placehold.co/800x600/10b981/ecfdf5?text=Roblox+City+Generating...&font=roboto");
+    
+    setStage('SPLASH');
   };
 
   const handleLogin = (e: React.FormEvent) => {
@@ -599,20 +622,32 @@ export default function App() {
   // --- RENDERERS ---
 
   const renderSplash = () => (
-    <div className="text-center space-y-8 animate-fade-in p-4">
-      <div className="bg-white/10 p-8 rounded-3xl backdrop-blur-sm border-2 border-white/30">
+    <div className="text-center space-y-8 animate-fade-in p-4 max-w-4xl mx-auto">
+      <div className="bg-white/10 p-8 rounded-3xl backdrop-blur-sm border-2 border-white/30 shadow-2xl">
         <h1 className="text-5xl md:text-7xl font-extrabold text-white drop-shadow-[0_5px_5px_rgba(0,0,0,0.5)] mb-4">
           KOTA CAHAYA QUR'ANI
         </h1>
         <div className="text-2xl font-bold text-yellow-300 drop-shadow-md mb-8">
           Roblox Islamic City Builder
         </div>
-        <div className="bg-black/40 text-white p-6 rounded-xl text-lg md:text-xl leading-relaxed max-w-2xl mx-auto border-l-8 border-green-500">
+        
+        <div className="bg-black/40 text-white p-6 rounded-xl text-lg md:text-xl leading-relaxed border-l-8 border-green-500 mb-8">
           “Dunia Roblox-mu sedang rusak… Sungai berubah hijau, pohon roboh, dan warga sedang bingung.
           Kamu terpilih sebagai <span className="text-yellow-400 font-bold">Wali Kota Cahaya</span> untuk membangun kota Islami yang bersih dan penuh berkah.”
         </div>
+
+        {/* FOOTNOTE START */}
+        <div className="border-t-2 border-white/20 pt-6 flex flex-col items-center gap-1 text-white text-shadow-sm">
+          <h3 className="text-xl font-bold tracking-wide">Pendidikan Agama Islam</h3>
+          <p className="text-white/90 font-medium">Kelas 8 • Tingkat SMP • Kabupaten Mojokerto</p>
+          <div className="mt-2 bg-gradient-to-r from-emerald-600 to-green-500 px-6 py-2 rounded-full border border-green-300 shadow-lg transform hover:scale-105 transition-transform">
+            <span className="font-bold text-sm md:text-base">Materi "Melestarikan Alam, Menjaga Kehidupan"</span>
+          </div>
+        </div>
+        {/* FOOTNOTE END */}
+
       </div>
-      <RobloxButton onClick={handleStart} className="text-2xl px-12 py-4 animate-bounce">
+      <RobloxButton onClick={handleStart} className="text-2xl px-12 py-4 animate-bounce shadow-[0_0_20px_rgba(59,130,246,0.6)]">
         MULAI PETUALANGAN
       </RobloxButton>
     </div>
@@ -1035,7 +1070,7 @@ export default function App() {
           </div>
         </div>
 
-        <RobloxButton onClick={() => window.location.reload()} variant="primary">
+        <RobloxButton onClick={handleRestart} variant="primary">
           MAIN LAGI
         </RobloxButton>
       </div>
