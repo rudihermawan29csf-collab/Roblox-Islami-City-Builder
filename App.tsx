@@ -721,7 +721,8 @@ export default function App() {
       <h2 className="text-3xl font-bold mb-6 flex items-center gap-3">
         <Play className="text-red-500" fill="currentColor" /> VIDEO KERUSAKAN ALAM
       </h2>
-      <div className="aspect-video bg-black rounded-lg mb-6 flex items-center justify-center text-white relative overflow-hidden group">
+      {/* Container Video Portrait (9:16) - Dibuat seperti layar HP */}
+      <div className="mx-auto w-full max-w-[360px] aspect-[9/16] bg-black rounded-2xl border-4 border-slate-800 shadow-xl mb-6 relative overflow-hidden group">
         <iframe 
           className="w-full h-full"
           src="https://www.instagram.com/reel/DRx5Xpvkzbt/embed" 
